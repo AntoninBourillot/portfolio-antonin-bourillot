@@ -2918,7 +2918,9 @@ window.addEventListener('DOMContentLoaded',()=>{
           pg.style.cssText=`width:${pageW}px;height:${pageH}px;position:relative;`;
           const labelLine = [p.cat, p.label].filter(Boolean).join(' · ');
           const subLine = p.sub||'';
-          pg.innerHTML=`${p.src?`<img class="galerie-page-img" src="${p.src}" style="height:${pageH}px;object-fit:cover;" alt="${p.label||''}" loading="lazy">`:`<div style="width:100%;height:${pageH}px;background:var(--paper3);"></div>`}${labelLine?`<div class="galerie-page-overlay"><span>${labelLine}</span>${subLine?`<span class="galerie-page-overlay-sub">${subLine}</span>`:''}</div>`:''}`;
+          const fit=p.contain?'contain':'cover';
+          const bg=p.contain?'background:#fff;':'';
+          pg.innerHTML=`${p.src?`<img class="galerie-page-img" src="${p.src}" style="height:${pageH}px;object-fit:${fit};${bg}" alt="${p.label||''}" loading="lazy">`:`<div style="width:100%;height:${pageH}px;background:var(--paper3);"></div>`}${labelLine?`<div class="galerie-page-overlay"><span>${labelLine}</span>${subLine?`<span class="galerie-page-overlay-sub">${subLine}</span>`:''}</div>`:''}`;
           container.appendChild(pg);
         });
         const back=document.createElement('div');
@@ -2937,7 +2939,7 @@ window.addEventListener('DOMContentLoaded',()=>{
       {src:'images/observe-demolition-pise.webp', label:'Démolition d\'un mur en pisé',      sub:'Centre Intergénérationnel Yapadage · Avril 2026',   year:2026, month:4},
     ]),
     concois: galerieSimpleBook('Ce que<br>je conçois', [
-      {src:'images/concois-plancher-cloue.webp',  label:'Plancher porteur cloué',                        sub:'Centre Intergénérationnel Yapadage · Janvier 2026', year:2026, month:1},
+      {src:'images/concois-plancher-cloue.webp',  label:'Plancher porteur cloué',                        sub:'Centre Intergénérationnel Yapadage · Janvier 2026', year:2026, month:1, contain:true},
       {src:'images/concois-module-assise.webp',   label:'Conception d\'un module d\'assise et de lecture', sub:'Centre Intergénérationnel Yapadage · Mars 2026',    year:2026, month:3},
     ]),
   };
