@@ -2897,6 +2897,11 @@ window.addEventListener('DOMContentLoaded',()=>{
   /* ══════ GALERIE FLIPBOOK ══════ */
   const _galerieInited={};
 
+  function pageYear(p){
+    if(p.year) return p.year*100+(p.month||0);
+    const m=String(p.cat||'').match(/\b(20\d\d)\b/);
+    return m ? parseInt(m[1])*100 : 999999;
+  }
   function galerieSimpleBook(titleHTML,pages){
     return {
       title:titleHTML,
@@ -2907,7 +2912,7 @@ window.addEventListener('DOMContentLoaded',()=>{
         cover.style.cssText=`width:${pageW}px;height:${pageH}px;`;
         cover.innerHTML=`<span class="galerie-cover-name">ANTONIN BOURILLOT</span><span class="galerie-cover-title">${titleHTML}</span>`;
         container.appendChild(cover);
-        pages.forEach(p=>{
+        [...pages].sort((a,b)=>pageYear(a)-pageYear(b)).forEach(p=>{
           const pg=document.createElement('div');
           pg.className='galerie-page';
           pg.style.cssText=`width:${pageW}px;height:${pageH}px;position:relative;`;
@@ -2928,7 +2933,7 @@ window.addEventListener('DOMContentLoaded',()=>{
     imagine: galerieSimpleBook('Ce que<br>j\'imagine', (window.SKETCHES||[]).map(sk=>({src:sk.src,label:sk.label}))),
     observe: galerieSimpleBook('Ce que<br>j\'observe', []),
     concois: galerieSimpleBook('Ce que<br>je conçois', [
-      {src:'images/concois-module-assise.webp', label:'Conception d\'un module d\'assise et de lecture', sub:'Centre Intergénérationnel Yapadage · Mars 2026'},
+      {src:'images/concois-module-assise.webp', label:'Conception d\'un module d\'assise et de lecture', sub:'Centre Intergénérationnel Yapadage · Mars 2026', year:2026, month:3},
       ...PROJECTS.map(proj=>({src:proj.thumb||(proj.images&&proj.images[0])||'',label:pf(proj,'title'),cat:pf(proj,'cat')}))
     ]),
   };
