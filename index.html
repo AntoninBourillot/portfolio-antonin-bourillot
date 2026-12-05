@@ -2920,7 +2920,10 @@ window.addEventListener('DOMContentLoaded',()=>{
   const BOOKS={
     imagine: galerieSimpleBook('Ce que<br>j\'imagine', (window.SKETCHES||[]).map(sk=>({src:sk.src,label:sk.label}))),
     observe: galerieSimpleBook('Ce que<br>j\'observe', []),
-    concois: galerieSimpleBook('Ce que<br>je conçois', PROJECTS.map(proj=>({src:proj.thumb||(proj.images&&proj.images[0])||'',label:pf(proj,'title'),cat:pf(proj,'cat')}))),
+    concois: galerieSimpleBook('Ce que<br>je conçois', [
+      {src:'images/concois-module-assise.webp', label:'Conception d\'un module d\'assise et de lecture'},
+      ...PROJECTS.map(proj=>({src:proj.thumb||(proj.images&&proj.images[0])||'',label:pf(proj,'title'),cat:pf(proj,'cat')}))
+    ]),
   };
 
   window.renderGalerie=function(param){
