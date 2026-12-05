@@ -2905,17 +2905,25 @@ window.addEventListener('DOMContentLoaded',()=>{
   function makePage(pageW,pageH,p,position){
     const pg=document.createElement('div');
     pg.className='galerie-page';
-    pg.style.cssText=`width:${pageW}px;height:${pageH}px;position:relative;`;
-    const isSpreadL=position==='left', isSpreadR=position==='right';
-    const fit=p.contain?'contain':'cover';
-    const bg=p.contain?'background:#fff;':'';
-    const objPos=isSpreadL?'object-position:left center;':isSpreadR?'object-position:right center;':'';
+    pg.style.cssText=`width:${pageW}px;height:${pageH}px;position:relative;overflow:hidden;`;
     const labelLine=[p.cat,p.label].filter(Boolean).join(' · ');
     const subLine=p.sub||'';
-    pg.innerHTML=`${p.src
-      ?`<img class="galerie-page-img" src="${p.src}" style="height:${pageH}px;object-fit:${fit};${bg}${objPos}" alt="${p.label||''}" loading="lazy">`
-      :`<div style="width:100%;height:${pageH}px;background:var(--paper3);"></div>`
-    }${(labelLine&&!isSpreadL)?`<div class="galerie-page-overlay"><span>${labelLine}</span>${subLine?`<span class="galerie-page-overlay-sub">${subLine}</span>`:''}</div>`:''}`;
+    const overlay=labelLine?`<div class="galerie-page-overlay"><span>${labelLine}</span>${subLine?`<span class="galerie-page-overlay-sub">${subLine}</span>`:''}</div>`:'';
+    if(position==='left'||position==='right'){
+      // Double page : image forcée à 2×pageW, moitié gauche ou droite
+      const side=position==='left'?'left:0':'right:0';
+      pg.innerHTML=`${p.src
+        ?`<img src="${p.src}" style="position:absolute;${side};top:50%;transform:translateY(-50%);width:${2*pageW}px;height:auto;" alt="${p.label||''}" loading="lazy">`
+        :`<div style="width:100%;height:${pageH}px;background:var(--paper3);"></div>`
+      }${overlay}`;
+    } else {
+      const fit=p.contain?'contain':'cover';
+      const bg=p.contain?'background:#fff;':'';
+      pg.innerHTML=`${p.src
+        ?`<img class="galerie-page-img" src="${p.src}" style="height:${pageH}px;object-fit:${fit};${bg}" alt="${p.label||''}" loading="lazy">`
+        :`<div style="width:100%;height:${pageH}px;background:var(--paper3);"></div>`
+      }${overlay}`;
+    }
     return pg;
   }
   function galerieSimpleBook(titleHTML,pages){
