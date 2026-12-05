@@ -439,7 +439,7 @@ img{display:block;max-width:100%;}
 /* Landing */
 #galerieLanding{min-height:calc(100vh - var(--nav-h));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:48px;padding:clamp(40px,6vh,80px) var(--px);}
 .galerie-landing-head{text-align:center;}
-.galerie-books{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,40px);max-width:720px;width:100%;}
+.galerie-books{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,3vw,40px);max-width:1000px;width:100%;}
 .galerie-book-card{cursor:pointer;display:flex;flex-direction:column;gap:14px;transition:transform .2s;}
 .galerie-book-card:hover{transform:translateY(-4px);}
 .galerie-book-cover{aspect-ratio:3/4;background:var(--ink);display:flex;align-items:center;justify-content:center;border:1px solid var(--paper3);}
@@ -453,7 +453,7 @@ img{display:block;max-width:100%;}
 .galerie-reader-head{display:flex;align-items:center;gap:24px;padding:12px var(--px);border-bottom:1px solid var(--paper3);flex-shrink:0;}
 .galerie-reader-title{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);}
 #galerieReader .galerie-wrap{flex:1;min-height:unset;padding:0;overflow:hidden;}
-@media(max-width:600px){.galerie-books{grid-template-columns:1fr 1fr;gap:12px;}}
+@media(max-width:600px){.galerie-books{grid-template-columns:1fr;gap:12px;}}
 @media(max-width:900px){.galerie-wrap{padding:16px 0;}}
 
 /* ABOUT / CONTACT */
@@ -847,15 +847,20 @@ footer{padding:clamp(14px,2.2vh,28px) var(--px);display:flex;align-items:center;
       <p class="galerie-title" data-i18n="nav_galerie">Galerie</p>
     </div>
     <div class="galerie-books">
-      <div class="galerie-book-card" onclick="navigate('galerie','croquis')">
+      <div class="galerie-book-card" onclick="navigate('galerie','imagine')">
         <div class="galerie-book-cover">
-          <span class="galerie-book-label">Croquis</span>
+          <span class="galerie-book-label">Ce que j'imagine</span>
         </div>
         <p class="galerie-book-quote">« Le dessin ne m'est pas venu avec mes études, ce sont plutôt mes études qui sont venues du dessin. »</p>
       </div>
-      <div class="galerie-book-card" onclick="navigate('galerie','schemas')">
+      <div class="galerie-book-card" onclick="navigate('galerie','observe')">
         <div class="galerie-book-cover galerie-book-cover--light">
-          <span class="galerie-book-label">Schémas</span>
+          <span class="galerie-book-label">Ce que j'observe</span>
+        </div>
+      </div>
+      <div class="galerie-book-card" onclick="navigate('galerie','concois')">
+        <div class="galerie-book-cover">
+          <span class="galerie-book-label">Ce que je conçois</span>
         </div>
       </div>
     </div>
@@ -867,8 +872,9 @@ footer{padding:clamp(14px,2.2vh,28px) var(--px);display:flex;align-items:center;
       <span class="galerie-reader-title" id="galerieReaderTitle"></span>
     </div>
     <div class="galerie-wrap">
-      <div id="galerieBook-croquis"></div>
-      <div id="galerieBook-schemas"></div>
+      <div id="galerieBook-imagine"></div>
+      <div id="galerieBook-observe"></div>
+      <div id="galerieBook-concois"></div>
     </div>
   </div>
 </div>
@@ -2886,60 +2892,35 @@ window.addEventListener('DOMContentLoaded',()=>{
   /* ══════ GALERIE FLIPBOOK ══════ */
   const _galerieInited={};
 
+  function galerieSimpleBook(titleHTML,pages){
+    return {
+      title:titleHTML,
+      buildPages(container,pageW,pageH){
+        const imgH=Math.round(pageH*0.72);
+        const cover=document.createElement('div');
+        cover.className='galerie-page galerie-cover';
+        cover.style.cssText=`width:${pageW}px;height:${pageH}px;`;
+        cover.innerHTML=`<span class="galerie-cover-name">ANTONIN BOURILLOT</span><span class="galerie-cover-title">${titleHTML}</span>`;
+        container.appendChild(cover);
+        pages.forEach(p=>{
+          const pg=document.createElement('div');
+          pg.className='galerie-page';
+          pg.style.cssText=`width:${pageW}px;height:${pageH}px;`;
+          pg.innerHTML=`${p.src?`<img class="galerie-page-img" src="${p.src}" style="height:${imgH}px;object-fit:cover;" alt="${p.label||''}" loading="lazy">`:`<div style="flex:1;height:${imgH}px;background:var(--paper3);"></div>`}<div class="galerie-page-body" style="height:${pageH-imgH}px;overflow:hidden;">${p.cat?`<p class="galerie-page-cat">${p.cat}</p>`:''}<p class="galerie-page-title">${(p.label||'').replace(/ — /g,'<br>')}</p></div>`;
+          container.appendChild(pg);
+        });
+        const back=document.createElement('div');
+        back.className='galerie-page galerie-cover';
+        back.style.cssText=`width:${pageW}px;height:${pageH}px;`;
+        back.innerHTML=`<span class="galerie-cover-name" style="letter-spacing:.25em;">© 2026</span>`;
+        container.appendChild(back);
+      }
+    };
+  }
   const BOOKS={
-    croquis:{
-      title:'Croquis',
-      buildPages(container,pageW,pageH){
-        const imgH=Math.round(pageH*0.72);
-        // Couverture
-        const cover=document.createElement('div');
-        cover.className='galerie-page galerie-cover';
-        cover.style.cssText=`width:${pageW}px;height:${pageH}px;`;
-        cover.innerHTML=`<span class="galerie-cover-name">ANTONIN BOURILLOT</span><span class="galerie-cover-title">Croquis &amp;<br>Esquisses</span>`;
-        container.appendChild(cover);
-        // Pages : SKETCHES (cadres vides si src null)
-        (window.SKETCHES||[]).forEach((sk,i)=>{
-          const pg=document.createElement('div');
-          pg.className='galerie-page';
-          pg.style.cssText=`width:${pageW}px;height:${pageH}px;`;
-          pg.innerHTML=`${sk.src?`<img class="galerie-page-img" src="${sk.src}" style="height:${imgH}px;" alt="${sk.label||''}" loading="lazy">`:`<div style="flex:1;height:${imgH}px;background:var(--paper3);"></div>`}<div class="galerie-page-body" style="height:${pageH-imgH}px;overflow:hidden;"><p class="galerie-page-title">${sk.label||''}</p></div>`;
-          container.appendChild(pg);
-        });
-        // Dos
-        const back=document.createElement('div');
-        back.className='galerie-page galerie-cover';
-        back.style.cssText=`width:${pageW}px;height:${pageH}px;`;
-        back.innerHTML=`<span class="galerie-cover-name" style="letter-spacing:.25em;">© 2026</span>`;
-        container.appendChild(back);
-      }
-    },
-    schemas:{
-      title:'Schémas',
-      buildPages(container,pageW,pageH){
-        const imgH=Math.round(pageH*0.72);
-        // Couverture
-        const cover=document.createElement('div');
-        cover.className='galerie-page galerie-cover';
-        cover.style.cssText=`width:${pageW}px;height:${pageH}px;`;
-        cover.innerHTML=`<span class="galerie-cover-name">ANTONIN BOURILLOT</span><span class="galerie-cover-title">Plans &amp;<br>Schémas</span>`;
-        container.appendChild(cover);
-        // Pages : un projet par page (images techniques)
-        PROJECTS.forEach(proj=>{
-          const pg=document.createElement('div');
-          pg.className='galerie-page';
-          pg.style.cssText=`width:${pageW}px;height:${pageH}px;`;
-          const imgSrc=proj.thumb||(proj.images&&proj.images[0])||'';
-          pg.innerHTML=`${imgSrc?`<img class="galerie-page-img" src="${imgSrc}" style="height:${imgH}px;object-fit:cover;" alt="${pf(proj,'title')}" loading="lazy">`:`<div style="flex:1;height:${imgH}px;background:var(--paper3);"></div>`}<div class="galerie-page-body" style="height:${pageH-imgH}px;overflow:hidden;"><p class="galerie-page-cat">${pf(proj,'cat')}</p><p class="galerie-page-title">${pf(proj,'title').replace(/ — /g,'<br>')}</p></div>`;
-          container.appendChild(pg);
-        });
-        // Dos
-        const back=document.createElement('div');
-        back.className='galerie-page galerie-cover';
-        back.style.cssText=`width:${pageW}px;height:${pageH}px;`;
-        back.innerHTML=`<span class="galerie-cover-name" style="letter-spacing:.25em;">© 2026</span>`;
-        container.appendChild(back);
-      }
-    }
+    imagine: galerieSimpleBook('Ce que<br>j\'imagine', (window.SKETCHES||[]).map(sk=>({src:sk.src,label:sk.label}))),
+    observe: galerieSimpleBook('Ce que<br>j\'observe', []),
+    concois: galerieSimpleBook('Ce que<br>je conçois', PROJECTS.map(proj=>({src:proj.thumb||(proj.images&&proj.images[0])||'',label:pf(proj,'title'),cat:pf(proj,'cat')}))),
   };
 
   window.renderGalerie=function(param){
@@ -2953,7 +2934,7 @@ window.addEventListener('DOMContentLoaded',()=>{
     landing.style.display='none'; reader.style.display='';
     titleEl.textContent=book.title;
     // Basculer les deux containers : afficher le bon, cacher l'autre
-    ['croquis','schemas'].forEach(k=>{
+    ['imagine','observe','concois'].forEach(k=>{
       const c=document.getElementById('galerieBook-'+k);
       if(c) c.style.display=k===param?'':'none';
     });
