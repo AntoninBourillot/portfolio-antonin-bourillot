@@ -2931,10 +2931,14 @@ window.addEventListener('DOMContentLoaded',()=>{
   }
   const BOOKS={
     imagine: galerieSimpleBook('Ce que<br>j\'imagine', (window.SKETCHES||[]).map(sk=>({src:sk.src,label:sk.label}))),
-    observe: galerieSimpleBook('Ce que<br>j\'observe', []),
+    observe: galerieSimpleBook('Ce que<br>j\'observe', [
+      {src:'images/observe-edl-local.webp',       label:'Observation et État des lieux (1)', sub:'Centre Intergénérationnel Yapadage · Octobre 2025', year:2025, month:10},
+      {src:'images/observe-edl-garage.webp',      label:'Observation et État des lieux (2)', sub:'Centre Intergénérationnel Yapadage · Octobre 2025', year:2025, month:10},
+      {src:'images/observe-demolition-pise.webp', label:'Démolition d\'un mur en pisé',      sub:'Centre Intergénérationnel Yapadage · Avril 2026',   year:2026, month:4},
+    ]),
     concois: galerieSimpleBook('Ce que<br>je conçois', [
-      {src:'images/concois-module-assise.webp', label:'Conception d\'un module d\'assise et de lecture', sub:'Centre Intergénérationnel Yapadage · Mars 2026', year:2026, month:3},
-      ...PROJECTS.map(proj=>({src:proj.thumb||(proj.images&&proj.images[0])||'',label:pf(proj,'title'),cat:pf(proj,'cat')}))
+      {src:'images/concois-plancher-cloue.webp',  label:'Plancher porteur cloué',                        sub:'Centre Intergénérationnel Yapadage · Janvier 2026', year:2026, month:1},
+      {src:'images/concois-module-assise.webp',   label:'Conception d\'un module d\'assise et de lecture', sub:'Centre Intergénérationnel Yapadage · Mars 2026',    year:2026, month:3},
     ]),
   };
 
