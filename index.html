@@ -2935,7 +2935,7 @@ window.addEventListener('DOMContentLoaded',()=>{
         const cover=document.createElement('div');
         cover.className='galerie-page galerie-cover';
         cover.style.cssText=`width:${pageW}px;height:${pageH}px;`;
-        cover.innerHTML=`<span class="galerie-cover-name">ANTONIN BOURILLOT</span><span class="galerie-cover-title">${titleHTML}</span>`;
+        cover.innerHTML=`<span class="galerie-cover-title">${titleHTML}</span>`;
         container.appendChild(cover);
         let contentCount=0; // pages après cover
         [...pages].sort((a,b)=>pageYear(a)-pageYear(b)).forEach(p=>{
