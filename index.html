@@ -427,6 +427,7 @@ img{display:block;max-width:100%;}
 .galerie-page{background:var(--paper);display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--paper3);}
 .galerie-page-overlay{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.55);padding:16px 18px;opacity:0;transition:opacity .22s ease;pointer-events:none;}
 .galerie-page-overlay span{color:#fff;font-family:'DM Mono',monospace;font-size:clamp(8px,.65vw,10px);letter-spacing:.1em;text-transform:uppercase;line-height:1.5;display:block;}
+.galerie-page-overlay-sub{font-size:clamp(7px,.55vw,9px)!important;opacity:.7;margin-top:4px;}
 .galerie-page:hover .galerie-page-overlay{opacity:1;}
 .galerie-page-img{width:100%;flex:none;object-fit:cover;display:block;}
 .galerie-page-body{padding:20px 22px 18px;border-top:1px solid var(--paper3);}
@@ -2911,7 +2912,8 @@ window.addEventListener('DOMContentLoaded',()=>{
           pg.className='galerie-page';
           pg.style.cssText=`width:${pageW}px;height:${pageH}px;position:relative;`;
           const labelLine = [p.cat, p.label].filter(Boolean).join(' · ');
-          pg.innerHTML=`${p.src?`<img class="galerie-page-img" src="${p.src}" style="height:${pageH}px;object-fit:cover;" alt="${p.label||''}" loading="lazy">`:`<div style="width:100%;height:${pageH}px;background:var(--paper3);"></div>`}${labelLine?`<div class="galerie-page-overlay"><span>${labelLine}</span></div>`:''}`;
+          const subLine = p.sub||'';
+          pg.innerHTML=`${p.src?`<img class="galerie-page-img" src="${p.src}" style="height:${pageH}px;object-fit:cover;" alt="${p.label||''}" loading="lazy">`:`<div style="width:100%;height:${pageH}px;background:var(--paper3);"></div>`}${labelLine?`<div class="galerie-page-overlay"><span>${labelLine}</span>${subLine?`<span class="galerie-page-overlay-sub">${subLine}</span>`:''}</div>`:''}`;
           container.appendChild(pg);
         });
         const back=document.createElement('div');
@@ -2926,7 +2928,7 @@ window.addEventListener('DOMContentLoaded',()=>{
     imagine: galerieSimpleBook('Ce que<br>j\'imagine', (window.SKETCHES||[]).map(sk=>({src:sk.src,label:sk.label}))),
     observe: galerieSimpleBook('Ce que<br>j\'observe', []),
     concois: galerieSimpleBook('Ce que<br>je conçois', [
-      {src:'images/concois-module-assise.webp', label:'Conception d\'un module d\'assise et de lecture'},
+      {src:'images/concois-module-assise.webp', label:'Conception d\'un module d\'assise et de lecture', sub:'Centre Intergénérationnel Yapadage · Mars 2026'},
       ...PROJECTS.map(proj=>({src:proj.thumb||(proj.images&&proj.images[0])||'',label:pf(proj,'title'),cat:pf(proj,'cat')}))
     ]),
   };
