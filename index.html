@@ -2912,14 +2912,12 @@ window.addEventListener('DOMContentLoaded',()=>{
     const subLine=p.sub||'';
     const overlay=labelLine?`<div class="galerie-page-overlay"><span>${labelLine}</span>${subLine?`<span class="galerie-page-overlay-sub">${subLine}</span>`:''}</div>`:'';
     if(position==='left'||position==='right'){
-      // Double page : wrapper clippant + image décalée gauche ou droite
-      const imgStyle=position==='left'
-        ?`left:0;top:50%;transform:translateY(-50%);`
-        :`right:0;top:50%;transform:translateY(-50%);`;
-      pg.innerHTML=`<div style="position:absolute;inset:0;overflow:hidden;">${p.src
-        ?`<img src="${p.src}" style="position:absolute;${imgStyle}width:${2*pageW}px;height:auto;" alt="" loading="lazy">`
-        :''
-      }</div>${overlay}`;
+      // Double page : deux images distinctes, une par page
+      const imgSrc=position==='left'?(p.srcLeft||p.src):(p.srcRight||p.src);
+      pg.innerHTML=`${imgSrc
+        ?`<img class="galerie-page-img" src="${imgSrc}" style="width:100%;height:${pageH}px;object-fit:contain;background:#fff;" alt="" loading="lazy">`
+        :`<div style="width:100%;height:${pageH}px;background:var(--paper);"></div>`
+      }${overlay}`;
     } else {
       const fit=p.contain?'contain':'cover';
       const bg=p.contain?'background:#fff;':'';
@@ -2966,7 +2964,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   const BOOKS={
     imagine: galerieSimpleBook('Ce que<br>j\'imagine', (window.SKETCHES||[]).map(sk=>({src:sk.src,label:sk.label}))),
     observe: galerieSimpleBook('Ce que<br>j\'observe', [
-      {src:'images/observe-edl-local.webp',       label:'Observation et État des lieux (1)', sub:'Centre Intergénérationnel Yapadage · Octobre 2025', year:2025, month:10, spread:true},
+      {srcLeft:'images/observe-edl-local-gauche.webp', srcRight:'images/observe-edl-local-droite.webp', label:'Observation et État des lieux (1)', sub:'Centre Intergénérationnel Yapadage · Octobre 2025', year:2025, month:10, spread:true},
       {src:'images/observe-edl-garage.webp',      label:'Observation et État des lieux (2)', sub:'Centre Intergénérationnel Yapadage · Octobre 2025', year:2025, month:10, contain:true},
       {src:'images/observe-demolition-pise.webp', label:'Démolition d\'un mur en pisé',      sub:'Centre Intergénérationnel Yapadage · Avril 2026',   year:2026, month:4,  contain:true},
     ]),
