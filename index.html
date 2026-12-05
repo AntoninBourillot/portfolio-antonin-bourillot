@@ -448,9 +448,10 @@ img{display:block;max-width:100%;}
 .galerie-book-cover--light .galerie-book-label{color:var(--ink);}
 .galerie-book-sub{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);}
 /* Reader */
-#galerieReader{display:flex;flex-direction:column;}
-.galerie-reader-head{display:flex;align-items:center;gap:24px;padding:clamp(12px,2vh,20px) var(--px);border-bottom:1px solid var(--paper3);}
+#galerieReader{display:flex;flex-direction:column;height:calc(100vh - var(--nav-h));overflow:hidden;}
+.galerie-reader-head{display:flex;align-items:center;gap:24px;padding:12px var(--px);border-bottom:1px solid var(--paper3);flex-shrink:0;}
 .galerie-reader-title{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);}
+#galerieReader .galerie-wrap{flex:1;min-height:unset;padding:0;overflow:hidden;}
 @media(max-width:600px){.galerie-books{grid-template-columns:1fr 1fr;gap:12px;}}
 @media(max-width:900px){.galerie-wrap{padding:16px 0;}}
 
@@ -2959,9 +2960,12 @@ window.addEventListener('DOMContentLoaded',()=>{
     if(_galerieInited[param]) return;
     _galerieInited[param]=true;
     const container=document.getElementById('galerieBook-'+param);
+    const readerHeadH=document.querySelector('.galerie-reader-head')?.offsetHeight||48;
+    const availH=window.innerHeight-56-readerHeadH-16; // 56=nav-h, 16=marge
     const vw=Math.min(window.innerWidth,1400);
-    const pageW=Math.max(240,Math.round(vw*0.4));
-    const pageH=Math.round(pageW*1.4);
+    let pageW=Math.max(240,Math.round(vw*0.4));
+    let pageH=Math.round(pageW*1.4);
+    if(pageH>availH){pageH=Math.max(300,availH);pageW=Math.round(pageH/1.4);}
 
     book.buildPages(container,pageW,pageH);
 
