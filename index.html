@@ -451,7 +451,7 @@ img{display:block;max-width:100%;}
 /* Reader */
 #galerieReader{display:flex;flex-direction:column;height:calc(100vh - var(--nav-h));overflow:hidden;}
 .galerie-reader-head{display:flex;align-items:center;gap:24px;padding:12px var(--px);border-bottom:1px solid var(--paper3);flex-shrink:0;}
-.galerie-reader-title{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);}
+.galerie-reader-title{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);line-height:1;}
 #galerieReader .galerie-wrap{flex:1;min-height:unset;padding:0;overflow:hidden;}
 @media(max-width:600px){.galerie-books{grid-template-columns:1fr;gap:12px;}}
 @media(max-width:900px){.galerie-wrap{padding:16px 0;}}
@@ -2935,7 +2935,7 @@ window.addEventListener('DOMContentLoaded',()=>{
     }
     const book=BOOKS[param]; if(!book) return;
     landing.style.display='none'; reader.style.display='';
-    titleEl.textContent=book.title;
+    titleEl.innerHTML=book.title.replace(/<br>/g,' ');
     // Basculer les deux containers : afficher le bon, cacher l'autre
     ['imagine','observe','concois'].forEach(k=>{
       const c=document.getElementById('galerieBook-'+k);
