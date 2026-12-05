@@ -826,11 +826,6 @@ footer{padding:clamp(14px,2.2vh,28px) var(--px);display:flex;align-items:center;
   <div class="galerie-wrap">
     <p class="galerie-title" data-i18n="nav_galerie">Galerie</p>
     <div id="galerieBook"></div>
-    <div class="galerie-controls">
-      <button class="galerie-btn" id="galeriePrev">←</button>
-      <span class="galerie-counter" id="galerieCounter"></span>
-      <button class="galerie-btn" id="galerieNext">→</button>
-    </div>
   </div>
 </div>
 
@@ -2903,20 +2898,6 @@ window.addEventListener('DOMContentLoaded',()=>{
       clickEventForward:false,
     });
     book.loadFromHTML(container.querySelectorAll('.galerie-page'));
-
-    // Compteur
-    const counter=document.getElementById('galerieCounter');
-    function updateCounter(){
-      const cur=book.getCurrentPageIndex();
-      const tot=book.getPageCount();
-      counter.textContent=(cur+1)+' / '+tot;
-    }
-    book.on('flip',updateCounter);
-    updateCounter();
-
-    // Boutons
-    document.getElementById('galeriePrev').onclick=()=>book.flipPrev();
-    document.getElementById('galerieNext').onclick=()=>book.flipNext();
 
     _galerieInited=true;
   };
