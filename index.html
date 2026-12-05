@@ -424,7 +424,10 @@ img{display:block;max-width:100%;}
 .galerie-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100vh - var(--nav-h));padding:clamp(24px,4vh,56px) var(--px);gap:28px;}
 .galerie-title{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);}
 #galerieBook{position:relative;}
-.galerie-page{background:var(--paper);display:flex;flex-direction:column;overflow:hidden;}
+.galerie-page{background:var(--paper);display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--paper3);}
+.galerie-page-overlay{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.55);padding:16px 18px;opacity:0;transition:opacity .22s ease;pointer-events:none;}
+.galerie-page-overlay span{color:#fff;font-family:'DM Mono',monospace;font-size:clamp(8px,.65vw,10px);letter-spacing:.1em;text-transform:uppercase;line-height:1.5;display:block;}
+.galerie-page:hover .galerie-page-overlay{opacity:1;}
 .galerie-page-img{width:100%;flex:none;object-fit:cover;display:block;}
 .galerie-page-body{padding:20px 22px 18px;border-top:1px solid var(--paper3);}
 .galerie-page-cat{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px;}
@@ -2906,8 +2909,9 @@ window.addEventListener('DOMContentLoaded',()=>{
         pages.forEach(p=>{
           const pg=document.createElement('div');
           pg.className='galerie-page';
-          pg.style.cssText=`width:${pageW}px;height:${pageH}px;`;
-          pg.innerHTML=`${p.src?`<img class="galerie-page-img" src="${p.src}" style="height:${imgH}px;object-fit:cover;" alt="${p.label||''}" loading="lazy">`:`<div style="flex:1;height:${imgH}px;background:var(--paper3);"></div>`}<div class="galerie-page-body" style="height:${pageH-imgH}px;overflow:hidden;">${p.cat?`<p class="galerie-page-cat">${p.cat}</p>`:''}<p class="galerie-page-title">${(p.label||'').replace(/ — /g,'<br>')}</p></div>`;
+          pg.style.cssText=`width:${pageW}px;height:${pageH}px;position:relative;`;
+          const labelLine = [p.cat, p.label].filter(Boolean).join(' · ');
+          pg.innerHTML=`${p.src?`<img class="galerie-page-img" src="${p.src}" style="height:${pageH}px;object-fit:cover;" alt="${p.label||''}" loading="lazy">`:`<div style="width:100%;height:${pageH}px;background:var(--paper3);"></div>`}${labelLine?`<div class="galerie-page-overlay"><span>${labelLine}</span></div>`:''}`;
           container.appendChild(pg);
         });
         const back=document.createElement('div');
