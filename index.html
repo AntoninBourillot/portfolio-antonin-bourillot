@@ -2910,13 +2910,14 @@ window.addEventListener('DOMContentLoaded',()=>{
     const subLine=p.sub||'';
     const overlay=labelLine?`<div class="galerie-page-overlay"><span>${labelLine}</span>${subLine?`<span class="galerie-page-overlay-sub">${subLine}</span>`:''}</div>`:'';
     if(position==='left'||position==='right'){
-      // Double page : même background sur les deux pages, moitié gauche ou droite
-      const bgPos=position==='left'?'left center':'right center';
-      if(p.src) pg.style.backgroundImage=`url('${p.src}')`;
-      pg.style.backgroundSize=`${2*pageW}px auto`;
-      pg.style.backgroundPosition=bgPos;
-      pg.style.backgroundRepeat='no-repeat';
-      pg.innerHTML=overlay;
+      // Double page : wrapper clippant + image décalée gauche ou droite
+      const imgStyle=position==='left'
+        ?`left:0;top:50%;transform:translateY(-50%);`
+        :`right:0;top:50%;transform:translateY(-50%);`;
+      pg.innerHTML=`<div style="position:absolute;inset:0;overflow:hidden;">${p.src
+        ?`<img src="${p.src}" style="position:absolute;${imgStyle}width:${2*pageW}px;height:auto;" alt="" loading="lazy">`
+        :''
+      }</div>${overlay}`;
     } else {
       const fit=p.contain?'contain':'cover';
       const bg=p.contain?'background:#fff;':'';
