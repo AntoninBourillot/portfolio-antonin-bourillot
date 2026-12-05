@@ -420,6 +420,24 @@ img{display:block;max-width:100%;}
 .exp-detail-empty{font-family:'DM Mono',monospace;font-size:9px;color:var(--ink3);letter-spacing:.08em;}
 .exp-connector{position:absolute;width:1px;pointer-events:none;}
 
+/* ── GALERIE FLIPBOOK ── */
+.galerie-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100vh - var(--nav-h));padding:clamp(24px,4vh,56px) var(--px);gap:28px;}
+.galerie-title{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);}
+#galerieBook{position:relative;}
+.galerie-page{background:var(--paper);display:flex;flex-direction:column;overflow:hidden;}
+.galerie-page-img{width:100%;flex:1;object-fit:cover;display:block;}
+.galerie-page-body{padding:20px 22px 18px;border-top:1px solid var(--paper3);}
+.galerie-page-cat{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px;}
+.galerie-page-title{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:clamp(16px,1.6vw,22px);line-height:1.15;color:var(--ink);}
+.galerie-cover{background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:40px 32px;}
+.galerie-cover-name{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--paper2);}
+.galerie-cover-title{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(28px,4vw,52px);line-height:1.1;color:var(--paper);text-align:center;}
+.galerie-controls{display:flex;align-items:center;gap:24px;}
+.galerie-btn{background:none;border:1px solid var(--paper3);font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.12em;padding:8px 20px;cursor:pointer;color:var(--ink2);transition:border-color .2s,color .2s;}
+.galerie-btn:hover{border-color:var(--ink3);color:var(--ink);}
+.galerie-counter{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;color:var(--ink3);min-width:60px;text-align:center;}
+@media(max-width:900px){.galerie-wrap{padding:16px 0;}}
+
 /* ABOUT / CONTACT */
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--paper3);}
 .acell{background:var(--paper);padding:var(--py) var(--px);}
@@ -513,6 +531,7 @@ footer{padding:clamp(14px,2.2vh,28px) var(--px);display:flex;align-items:center;
   footer{flex-direction:column;gap:10px;align-items:flex-start;}
 }
 </style>
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 </head>
 <body>
 <div id="app">
@@ -525,6 +544,7 @@ footer{padding:clamp(14px,2.2vh,28px) var(--px);display:flex;align-items:center;
     <!-- HIDDEN: <button class="nav-link" id="nav-reflex"  onclick="navigate('reflex')" data-i18n="nav_reflex">Réflexions</button> -->
     <button class="nav-link" id="nav-about"       onclick="navigate('about')" data-i18n="nav_about">Mes compétences</button>
     <button class="nav-link" id="nav-experiences" onclick="navigate('experiences')" data-i18n="nav_experiences">Mes expériences</button>
+    <button class="nav-link" id="nav-galerie"     onclick="navigate('galerie')" data-i18n="nav_galerie">Galerie</button>
     <button class="nav-link" id="nav-contact"     onclick="navigate('contact')" data-i18n="nav_contact">Contact</button>
   </div>
   <div class="lang-switch" id="langSwitch">
@@ -546,6 +566,7 @@ footer{padding:clamp(14px,2.2vh,28px) var(--px);display:flex;align-items:center;
   <!-- HIDDEN: <button class="nav-link" onclick="navigate('reflex');closeMenu()" data-i18n="nav_reflex">Réflexions</button> -->
   <button class="nav-link" onclick="navigate('about');closeMenu()" data-i18n="nav_about">Mes compétences</button>
   <button class="nav-link" onclick="navigate('experiences');closeMenu()" data-i18n="nav_experiences">Mes expériences</button>
+  <button class="nav-link" onclick="navigate('galerie');closeMenu()" data-i18n="nav_galerie">Galerie</button>
   <button class="nav-link" onclick="navigate('contact');closeMenu()" data-i18n="nav_contact">Contact</button>
 </nav>
 
@@ -800,6 +821,19 @@ footer{padding:clamp(14px,2.2vh,28px) var(--px);display:flex;align-items:center;
   <footer><span class="fn">ANTONIN BOURILLOT</span></footer>
 </div>
 
+<!-- GALERIE -->
+<div class="view" id="view-galerie">
+  <div class="galerie-wrap">
+    <p class="galerie-title" data-i18n="nav_galerie">Galerie</p>
+    <div id="galerieBook"></div>
+    <div class="galerie-controls">
+      <button class="galerie-btn" id="galeriePrev">←</button>
+      <span class="galerie-counter" id="galerieCounter"></span>
+      <button class="galerie-btn" id="galerieNext">→</button>
+    </div>
+  </div>
+</div>
+
 <!-- CONTACT -->
 <div class="view" id="view-contact">
   <div class="section">
@@ -1031,7 +1065,7 @@ const SKETCHES = [
 /* ══════ INTERNATIONALISATION ══════ */
 const I18N = {
   fr:{
-    nav_projects:'Projets',nav_map:'Carte',nav_reflex:'Réflexions',nav_about:'Mes compétences',nav_experiences:'Mes expériences',nav_contact:'Mon profil',exp_leg_pro:'Expériences professionnelles',exp_leg_asso:'Expériences associatives',
+    nav_projects:'Projets',nav_map:'Carte',nav_reflex:'Réflexions',nav_about:'Mes compétences',nav_experiences:'Mes expériences',nav_contact:'Mon profil',nav_galerie:'Galerie',exp_leg_pro:'Expériences professionnelles',exp_leg_asso:'Expériences associatives',
     hero_eyebrow:'Architecture · Intérieur · Collectivités',
     hero_title:'Espaces pour<br><em>le collectif,</em><br>construits<br>pour durer.',
     hero_desc:"Je conçois des espaces qui visent à s'ancrer dans le territoire et à servir les collectivités, avec une attention portée aux usages réels et aux matériaux locaux.",
@@ -1084,7 +1118,7 @@ const I18N = {
     profile_q3:'Vous voulez en savoir plus ?',profile_a3:"Je serais ravi d'échanger avec vous. N'hésitez pas à me contacter par téléphone ou par mail !",
   },
   en:{
-    nav_projects:'Projects',nav_map:'Map',nav_reflex:'Reflections',nav_about:'My skills',nav_experiences:'My experience',nav_contact:'My profile',exp_leg_pro:'Professional experiences',exp_leg_asso:'Associative experiences',
+    nav_projects:'Projects',nav_map:'Map',nav_reflex:'Reflections',nav_about:'My skills',nav_experiences:'My experience',nav_contact:'My profile',nav_galerie:'Gallery',exp_leg_pro:'Professional experiences',exp_leg_asso:'Associative experiences',
     hero_eyebrow:'Architecture · Interior · Public spaces',
     hero_title:'Spaces for<br><em>the collective,</em><br>built<br>to last.',
     hero_desc:"I design spaces meant to root themselves in their territory and serve public communities, with close attention to real-world uses and local materials.",
@@ -1137,7 +1171,7 @@ const I18N = {
     profile_q3:'Want to know more ?',profile_a3:"I would be happy to discuss my profile with you. Feel free to reach out by phone or email!",
   },
   es:{
-    nav_projects:'Proyectos',nav_map:'Mapa',nav_reflex:'Reflexiones',nav_about:'Mis competencias',nav_experiences:'Mis experiencias',nav_contact:'Mi perfil',exp_leg_pro:'Experiencias profesionales',exp_leg_asso:'Experiencias asociativas',
+    nav_projects:'Proyectos',nav_map:'Mapa',nav_reflex:'Reflexiones',nav_about:'Mis competencias',nav_experiences:'Mis experiencias',nav_contact:'Mi perfil',nav_galerie:'Galería',exp_leg_pro:'Experiencias profesionales',exp_leg_asso:'Experiencias asociativas',
     hero_eyebrow:'Arquitectura · Interiorismo · Colectividades',
     hero_title:'Espacios para<br><em>lo colectivo,</em><br>construidos<br>para durar.',
     hero_desc:"Diseño espacios que buscan arraigarse en el territorio y servir a las colectividades, prestando especial atención a los usos reales y a los materiales locales.",
@@ -1245,7 +1279,7 @@ function initLangSwitch(){
 /* ══════ NAVIGATION ══════ */
 function encodeState(v,p){return p?`${v}/${p}`:v;}
 function decodeHash(h){const s=h.replace('#','');const i=s.indexOf('/');return i===-1?{view:s||'home',param:null}:{view:s.slice(0,i),param:s.slice(i+1)};}
-const NAV_MAP={home:'nav-home',map:'nav-map',reflex:'nav-reflex',about:'nav-about',experiences:'nav-experiences',contact:'nav-contact',tag:'nav-home',project:'nav-home'};
+const NAV_MAP={home:'nav-home',map:'nav-map',reflex:'nav-reflex',about:'nav-about',experiences:'nav-experiences',galerie:'nav-galerie',contact:'nav-contact',tag:'nav-home',project:'nav-home'};
 
 function renderView(view,param){
   document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
@@ -1258,6 +1292,7 @@ function renderView(view,param){
   if(view==='about') requestAnimationFrame(()=>{setAgPadding();updateCenteredFrame();});
   if(view==='map')   requestAnimationFrame(centerMapView);
   if(view==='experiences') requestAnimationFrame(initTimeline);
+  if(view==='galerie') requestAnimationFrame(initGalerie);
 }
 function navigate(view,param){history.pushState(null,'','#'+encodeState(view,param));renderView(view,param);}
 function goBack(){if(history.length>1)history.back();else navigate('home');}
@@ -2808,6 +2843,84 @@ window.addEventListener('DOMContentLoaded',()=>{
   initMap();
   initAboutGallery();
   initAboutSlides();
+
+  /* ══════ GALERIE FLIPBOOK ══════ */
+  let _galerieInited=false;
+  window.initGalerie=function(){
+    const container=document.getElementById('galerieBook');
+    if(!container||_galerieInited) return;
+
+    // Calcul des dimensions : chaque page = 40% de la largeur viewport, ratio 2:3
+    const vw=Math.min(window.innerWidth,1400);
+    const pageW=Math.max(240,Math.round(vw*0.4));
+    const pageH=Math.round(pageW*1.4);
+
+    // Construire les pages (cover + 1 page par projet)
+    container.innerHTML='';
+
+    // Page de couverture
+    const cover=document.createElement('div');
+    cover.className='galerie-page galerie-cover';
+    cover.style.cssText=`width:${pageW}px;height:${pageH}px;`;
+    cover.innerHTML=`
+      <span class="galerie-cover-name">ANTONIN BOURILLOT</span>
+      <span class="galerie-cover-title">Portfolio<br>d'architecture<br>intérieure</span>
+    `;
+    container.appendChild(cover);
+
+    // Une page par projet
+    PROJECTS.forEach(proj=>{
+      const pg=document.createElement('div');
+      pg.className='galerie-page';
+      pg.style.cssText=`width:${pageW}px;height:${pageH}px;`;
+      const imgSrc=proj.thumb||(proj.images&&proj.images[0])||'';
+      const imgH=Math.round(pageH*0.72);
+      pg.innerHTML=`
+        ${imgSrc?`<img class="galerie-page-img" src="${imgSrc}" style="height:${imgH}px;" alt="${pf(proj,'title')}" loading="lazy">`:'<div style="flex:1;background:var(--paper3);"></div>'}
+        <div class="galerie-page-body" style="height:${pageH-imgH}px;overflow:hidden;">
+          <p class="galerie-page-cat">${pf(proj,'cat')}</p>
+          <p class="galerie-page-title">${pf(proj,'title').replace(/ — /g,'<br>')}</p>
+        </div>
+      `;
+      container.appendChild(pg);
+    });
+
+    // Page de fin
+    const back=document.createElement('div');
+    back.className='galerie-page galerie-cover';
+    back.style.cssText=`width:${pageW}px;height:${pageH}px;`;
+    back.innerHTML=`<span class="galerie-cover-name" style="letter-spacing:.25em;">© 2026</span>`;
+    container.appendChild(back);
+
+    // Initialisation StPageFlip
+    const book=new St.PageFlip(container,{
+      width:pageW,height:pageH,
+      size:'fixed',
+      showCover:true,
+      mobileScrollSupport:true,
+      maxShadowOpacity:0.4,
+      swipeDistance:30,
+      clickEventForward:false,
+    });
+    book.loadFromHTML(container.querySelectorAll('.galerie-page'));
+
+    // Compteur
+    const counter=document.getElementById('galerieCounter');
+    function updateCounter(){
+      const cur=book.getCurrentPageIndex();
+      const tot=book.getPageCount();
+      counter.textContent=(cur+1)+' / '+tot;
+    }
+    book.on('flip',updateCounter);
+    updateCounter();
+
+    // Boutons
+    document.getElementById('galeriePrev').onclick=()=>book.flipPrev();
+    document.getElementById('galerieNext').onclick=()=>book.flipNext();
+
+    _galerieInited=true;
+  };
+
   const{view,param}=decodeHash(location.hash||'#home');
   renderView(view||'home',param);
 });
