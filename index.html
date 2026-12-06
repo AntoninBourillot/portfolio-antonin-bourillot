@@ -2976,6 +2976,12 @@ window.addEventListener('DOMContentLoaded',()=>{
             container.appendChild(makePage(pageW,pageH,p,null)); contentCount++;
           }
         });
+        if(contentCount%2!==0){
+          const blank=document.createElement('div');
+          blank.className='galerie-page';
+          blank.style.cssText=`width:${pageW}px;height:${pageH}px;background:var(--paper);`;
+          container.appendChild(blank);
+        }
         const back=document.createElement('div');
         back.className='galerie-page galerie-cover';
         back.style.cssText=`width:${pageW}px;height:${pageH}px;`;
