@@ -458,7 +458,10 @@ img{display:block;max-width:100%;}
 .galerie-reader-title{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);line-height:1;}
 .galerie-reader-head .back-btn{margin-bottom:0;}
 #galerieReader .galerie-wrap{flex:1;min-height:unset;padding:0;overflow:hidden;}
-@media(max-width:600px){.galerie-books{grid-template-columns:1fr;gap:12px;}}
+#galerieObserveLanding{display:flex;flex-direction:column;height:calc(100vh - var(--nav-h));overflow:hidden;}
+.galerie-observe-years{flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(40px,6vh,80px) var(--px);}
+.galerie-observe-years .galerie-book-card{max-width:260px;}
+@media(max-width:600px){.galerie-books{grid-template-columns:1fr;gap:12px;}.galerie-observe-years{flex-direction:column;gap:16px;}}
 @media(max-width:900px){.galerie-wrap{padding:16px 0;}}
 
 /* ABOUT / CONTACT */
@@ -872,15 +875,35 @@ footer{padding:clamp(14px,2.2vh,28px) var(--px);display:flex;align-items:center;
       </div>
     </div>
   </div>
+  <!-- Sous-landing : années pour "Ce que j'observe" -->
+  <div id="galerieObserveLanding" style="display:none">
+    <div class="galerie-reader-head">
+      <button class="back-btn" onclick="navigate('galerie')" data-i18n="back">← Retour</button>
+      <span class="galerie-reader-title">Ce que j'observe</span>
+    </div>
+    <div class="galerie-observe-years">
+      <div class="galerie-book-card" onclick="navigate('galerie','observe-2024')">
+        <div class="galerie-book-cover galerie-book-cover--light"><span class="galerie-book-label">Année 2024</span></div>
+      </div>
+      <div class="galerie-book-card" onclick="navigate('galerie','observe-2025')">
+        <div class="galerie-book-cover galerie-book-cover--light"><span class="galerie-book-label">Année 2025</span></div>
+      </div>
+      <div class="galerie-book-card" onclick="navigate('galerie','observe-2026')">
+        <div class="galerie-book-cover galerie-book-cover--light"><span class="galerie-book-label">Année 2026</span></div>
+      </div>
+    </div>
+  </div>
   <!-- Lecteur flipbook -->
   <div id="galerieReader" style="display:none">
     <div class="galerie-reader-head">
-      <button class="back-btn" onclick="navigate('galerie')" data-i18n="back">← Retour</button>
+      <button class="back-btn" id="galerieBackBtn" onclick="navigate('galerie')" data-i18n="back">← Retour</button>
       <span class="galerie-reader-title" id="galerieReaderTitle"></span>
     </div>
     <div class="galerie-wrap">
       <div id="galerieBook-imagine"></div>
-      <div id="galerieBook-observe"></div>
+      <div id="galerieBook-observe-2024"></div>
+      <div id="galerieBook-observe-2025"></div>
+      <div id="galerieBook-observe-2026"></div>
       <div id="galerieBook-concois"></div>
     </div>
   </div>
@@ -2961,13 +2984,16 @@ window.addEventListener('DOMContentLoaded',()=>{
       }
     };
   }
+  const OBSERVE_PAGES=[
+    {srcLeft:'images/observe-edl-local-droite.webp', srcRight:'images/observe-edl-local-gauche.webp', label:'Observation et État des lieux (1)', sub:'Centre Intergénérationnel Yapadage · Octobre 2025', year:2025, month:10, spread:true},
+    {src:'images/observe-edl-garage.webp',      label:'Observation et État des lieux (2)', sub:'Centre Intergénérationnel Yapadage · Octobre 2025', year:2025, month:10, contain:true},
+    {src:'images/observe-demolition-pise.webp', label:'Démolition d\'un mur en pisé',      sub:'Centre Intergénérationnel Yapadage · Avril 2026',   year:2026, month:4,  contain:true},
+  ];
   const BOOKS={
     imagine: galerieSimpleBook('Ce que<br>j\'imagine', (window.SKETCHES||[]).map(sk=>({src:sk.src,label:sk.label}))),
-    observe: galerieSimpleBook('Ce que<br>j\'observe', [
-      {srcLeft:'images/observe-edl-local-droite.webp', srcRight:'images/observe-edl-local-gauche.webp', label:'Observation et État des lieux (1)', sub:'Centre Intergénérationnel Yapadage · Octobre 2025', year:2025, month:10, spread:true},
-      {src:'images/observe-edl-garage.webp',      label:'Observation et État des lieux (2)', sub:'Centre Intergénérationnel Yapadage · Octobre 2025', year:2025, month:10, contain:true},
-      {src:'images/observe-demolition-pise.webp', label:'Démolition d\'un mur en pisé',      sub:'Centre Intergénérationnel Yapadage · Avril 2026',   year:2026, month:4,  contain:true},
-    ]),
+    'observe-2024': galerieSimpleBook('Année<br>2024', OBSERVE_PAGES.filter(p=>p.year===2024)),
+    'observe-2025': galerieSimpleBook('Année<br>2025', OBSERVE_PAGES.filter(p=>p.year===2025)),
+    'observe-2026': galerieSimpleBook('Année<br>2026', OBSERVE_PAGES.filter(p=>p.year===2026)),
     concois: galerieSimpleBook('Ce que<br>je conçois', [
       {src:'images/concois-plancher-cloue.webp',  label:'Plancher porteur cloué',                        sub:'Centre Intergénérationnel Yapadage · Janvier 2026', year:2026, month:1, contain:true},
       {src:'images/concois-module-assise.webp',       label:'Conception d\'un module d\'assise et de lecture', sub:'Centre Intergénérationnel Yapadage · Mars 2026',    year:2026, month:3},
@@ -2977,16 +3003,21 @@ window.addEventListener('DOMContentLoaded',()=>{
 
   window.renderGalerie=function(param){
     const landing=document.getElementById('galerieLanding');
+    const observeLanding=document.getElementById('galerieObserveLanding');
     const reader=document.getElementById('galerieReader');
     const titleEl=document.getElementById('galerieReaderTitle');
-    if(!param){
-      landing.style.display=''; reader.style.display='none'; return;
-    }
+    const backBtn=document.getElementById('galerieBackBtn');
+    landing.style.display='none';
+    observeLanding.style.display='none';
+    reader.style.display='none';
+    if(!param){ landing.style.display=''; return; }
+    if(param==='observe'){ observeLanding.style.display=''; return; }
     const book=BOOKS[param]; if(!book) return;
-    landing.style.display='none'; reader.style.display='';
+    reader.style.display='';
     titleEl.innerHTML=book.title.replace(/<br>/g,' ');
-    // Basculer les deux containers : afficher le bon, cacher l'autre
-    ['imagine','observe','concois'].forEach(k=>{
+    const isObserveYear=param.startsWith('observe-');
+    backBtn.onclick=isObserveYear?()=>navigate('galerie','observe'):()=>navigate('galerie');
+    ['imagine','observe-2024','observe-2025','observe-2026','concois'].forEach(k=>{
       const c=document.getElementById('galerieBook-'+k);
       if(c) c.style.display=k===param?'':'none';
     });
