@@ -460,7 +460,6 @@ img{display:block;max-width:100%;}
 #galerieReader .galerie-wrap{flex:1;min-height:unset;padding:0;overflow:hidden;}
 #galerieObserveLanding{display:flex;flex-direction:column;height:calc(100vh - var(--nav-h));overflow:hidden;}
 .galerie-observe-years{flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(40px,6vh,80px) var(--px);}
-.galerie-observe-years .galerie-book-card{max-width:260px;}
 @media(max-width:600px){.galerie-books{grid-template-columns:1fr;gap:12px;}.galerie-observe-years{flex-direction:column;gap:16px;}}
 @media(max-width:900px){.galerie-wrap{padding:16px 0;}}
 
@@ -882,14 +881,16 @@ footer{padding:clamp(14px,2.2vh,28px) var(--px);display:flex;align-items:center;
       <span class="galerie-reader-title">Ce que j'observe</span>
     </div>
     <div class="galerie-observe-years">
-      <div class="galerie-book-card" onclick="navigate('galerie','observe-2024')">
-        <div class="galerie-book-cover galerie-book-cover--light"><span class="galerie-book-label">Année 2024</span></div>
-      </div>
-      <div class="galerie-book-card" onclick="navigate('galerie','observe-2025')">
-        <div class="galerie-book-cover galerie-book-cover--light"><span class="galerie-book-label">Année 2025</span></div>
-      </div>
-      <div class="galerie-book-card" onclick="navigate('galerie','observe-2026')">
-        <div class="galerie-book-cover galerie-book-cover--light"><span class="galerie-book-label">Année 2026</span></div>
+      <div class="galerie-books">
+        <div class="galerie-book-card" onclick="navigate('galerie','observe-2024')">
+          <div class="galerie-book-cover galerie-book-cover--light"><span class="galerie-book-label">Année 2024</span></div>
+        </div>
+        <div class="galerie-book-card" onclick="navigate('galerie','observe-2025')">
+          <div class="galerie-book-cover galerie-book-cover--light"><span class="galerie-book-label">Année 2025</span></div>
+        </div>
+        <div class="galerie-book-card" onclick="navigate('galerie','observe-2026')">
+          <div class="galerie-book-cover galerie-book-cover--light"><span class="galerie-book-label">Année 2026</span></div>
+        </div>
       </div>
     </div>
   </div>
