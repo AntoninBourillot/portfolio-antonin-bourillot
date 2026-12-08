@@ -430,10 +430,10 @@ img{display:block;max-width:100%;}
 .galerie-page-overlay-sub{font-size:clamp(7px,.55vw,9px)!important;opacity:.7;margin-top:4px;}
 .galerie-page:hover .galerie-page-overlay{opacity:1;}
 .galerie-page-img{width:100%;flex:none;object-fit:cover;display:block;}
-.page-corner-tl{position:absolute;top:16px;left:18px;}
-.page-corner-tr{position:absolute;top:16px;right:18px;text-align:right;}
-.page-corner-bl{position:absolute;bottom:16px;left:18px;}
-.page-corner-br{position:absolute;bottom:16px;right:18px;text-align:right;}
+.page-corner-tl{position:absolute;top:16px;left:18px;z-index:2;}
+.page-corner-tr{position:absolute;top:16px;right:18px;text-align:right;z-index:2;}
+.page-corner-bl{position:absolute;bottom:16px;left:18px;z-index:2;}
+.page-corner-br{position:absolute;bottom:16px;right:18px;text-align:right;z-index:2;}
 .page-text-title{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:clamp(13px,1.1vw,17px);line-height:1.2;color:var(--ink);display:block;}
 .page-text-label{font-family:'DM Mono',monospace;font-size:clamp(7px,.58vw,9px);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);display:block;margin-top:5px;}
 .page-text-desc{font-family:'Lora',Georgia,serif;font-size:clamp(8px,.68vw,10px);line-height:1.65;color:var(--ink2);display:block;font-style:italic;}
@@ -2964,7 +2964,8 @@ window.addEventListener('DOMContentLoaded',()=>{
       if(p.src){
         if(padTop){
           pg.style.cssText+=';background:#fff';
-          imgHtml2=`<img class="galerie-page-img" src="${p.src}" style="position:absolute;top:${padTop}px;left:0;width:100%;height:calc(${pageH}px - ${padTop}px);object-fit:contain;background:#fff;" alt="${p.label||''}" loading="lazy">`;
+          imgHtml2=`<div style="position:absolute;top:0;left:0;right:0;height:${padTop}px;background:#fff;z-index:1;"></div>`
+            +`<img class="galerie-page-img" src="${p.src}" style="position:absolute;top:${padTop}px;left:0;width:100%;height:calc(${pageH}px - ${padTop}px);object-fit:contain;background:#fff;" alt="${p.label||''}" loading="lazy">`;
         } else {
           imgHtml2=`<img class="galerie-page-img" src="${p.src}" style="height:${pageH}px;object-fit:${fit};${bg}" alt="${p.label||''}" loading="lazy">`;
         }
