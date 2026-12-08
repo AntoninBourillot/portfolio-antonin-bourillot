@@ -2959,9 +2959,18 @@ window.addEventListener('DOMContentLoaded',()=>{
     } else {
       const fit=p.contain?'contain':'cover';
       const bg=p.contain?'background:#fff;':'';
-      const imgHtml2=p.src
-        ?`<img class="galerie-page-img" src="${p.src}" style="height:${pageH}px;object-fit:${fit};${bg}" alt="${p.label||''}" loading="lazy">`
-        :`<div style="width:100%;height:${pageH}px;background:var(--paper3);"></div>`;
+      const padTop=p.imgPadTop||0;
+      let imgHtml2;
+      if(p.src){
+        if(padTop){
+          pg.style.background='#fff';
+          imgHtml2=`<img class="galerie-page-img" src="${p.src}" style="position:absolute;top:${padTop}px;left:0;width:100%;height:calc(${pageH}px - ${padTop}px);object-fit:contain;" alt="${p.label||''}" loading="lazy">`;
+        } else {
+          imgHtml2=`<img class="galerie-page-img" src="${p.src}" style="height:${pageH}px;object-fit:${fit};${bg}" alt="${p.label||''}" loading="lazy">`;
+        }
+      } else {
+        imgHtml2=`<div style="width:100%;height:${pageH}px;background:var(--paper3);"></div>`;
+      }
       const hasCorner=p.textTopLeft||p.textTopRight||p.textBottomLeft||p.textBottomRight;
       if(hasCorner){
         let c='';
@@ -3044,7 +3053,11 @@ window.addEventListener('DOMContentLoaded',()=>{
         textTopRight:'Janvier 2026',
         textBottomLeft:'Recherche d\'une solution de remplacement<br>à l\'ancien plancher bois du local de Genas.',
       },
-      {src:'images/concois-module-assise.webp',       label:'Conception d\'un module d\'assise et de lecture', sub:'Centre Intergénérationnel Yapadage · Mars 2026',    year:2026, month:3},
+      {src:'images/concois-module-assise.webp', label:'Conception d\'un module d\'assise et de lecture', sub:'Centre Intergénérationnel Yapadage · Mars 2026', year:2026, month:3, contain:true, imgPadTop:60,
+        textTopLeft:{title:'Conception d\'un module d\'assise et de lecture', sub:'Centre Intergénérationnel Yapadage'},
+        textTopRight:'Mars 2026',
+        textBottomRight:'Réflexion pour un assemblage simple, solide et durable<br>qui nécessite le moins de quincaillerie possible.',
+      },
       {src:'images/concois-protection-radiateur.png', label:'Conception d\'une protection de radiateur',       sub:'Centre Intergénérationnel Yapadage · Mars 2026',    year:2026, month:3, contain:true},
     ]),
   };
