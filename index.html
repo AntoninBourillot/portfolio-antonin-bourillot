@@ -2963,8 +2963,8 @@ window.addEventListener('DOMContentLoaded',()=>{
       let imgHtml2;
       if(p.src){
         if(padTop){
-          pg.style.background='#fff';
-          imgHtml2=`<img class="galerie-page-img" src="${p.src}" style="position:absolute;top:${padTop}px;left:0;width:100%;height:calc(${pageH}px - ${padTop}px);object-fit:contain;" alt="${p.label||''}" loading="lazy">`;
+          pg.style.cssText+=';background:#fff';
+          imgHtml2=`<img class="galerie-page-img" src="${p.src}" style="position:absolute;top:${padTop}px;left:0;width:100%;height:calc(${pageH}px - ${padTop}px);object-fit:contain;background:#fff;" alt="${p.label||''}" loading="lazy">`;
         } else {
           imgHtml2=`<img class="galerie-page-img" src="${p.src}" style="height:${pageH}px;object-fit:${fit};${bg}" alt="${p.label||''}" loading="lazy">`;
         }
@@ -3056,7 +3056,7 @@ window.addEventListener('DOMContentLoaded',()=>{
       {src:'images/concois-module-assise.webp', label:'Conception d\'un module d\'assise et de lecture', sub:'Centre Intergénérationnel Yapadage · Mars 2026', year:2026, month:3, contain:true, imgPadTop:60,
         textTopLeft:{title:'Conception d\'un module d\'assise et de lecture', sub:'Centre Intergénérationnel Yapadage'},
         textTopRight:'Mars 2026',
-        textBottomRight:'Réflexion pour un assemblage simple, solide et durable<br>qui nécessite le moins de quincaillerie possible.',
+        textBottomRight:'Réflexion pour un assemblage simple,<br>solide et durable qui nécessite<br>le moins de quincaillerie possible.',
       },
       {src:'images/concois-protection-radiateur.png', label:'Conception d\'une protection de radiateur',       sub:'Centre Intergénérationnel Yapadage · Mars 2026',    year:2026, month:3, contain:true},
     ]),
