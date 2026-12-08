@@ -430,12 +430,9 @@ img{display:block;max-width:100%;}
 .galerie-page-overlay-sub{font-size:clamp(7px,.55vw,9px)!important;opacity:.7;margin-top:4px;}
 .galerie-page:hover .galerie-page-overlay{opacity:1;}
 .galerie-page-img{width:100%;flex:none;object-fit:cover;display:block;}
-.page-layout{display:flex;flex-direction:column;width:100%;flex:1;}
-.page-img-wrap{flex:1;overflow:hidden;min-height:0;}
-.page-img-wrap img{width:100%;height:100%;object-fit:contain;display:block;}
-.page-text-tl{padding:18px 20px 10px;flex-shrink:0;}
-.page-text-tr{padding:18px 20px 10px;flex-shrink:0;text-align:right;}
-.page-text-br{padding:10px 20px 18px;flex-shrink:0;text-align:right;}
+.page-corner-tl{position:absolute;top:16px;left:18px;}
+.page-corner-tr{position:absolute;top:16px;right:18px;text-align:right;}
+.page-corner-br{position:absolute;bottom:16px;right:18px;text-align:right;}
 .page-text-title{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:clamp(13px,1.1vw,17px);line-height:1.2;color:var(--ink);display:block;}
 .page-text-label{font-family:'DM Mono',monospace;font-size:clamp(7px,.58vw,9px);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);display:block;margin-top:5px;}
 .page-text-desc{font-family:'Lora',Georgia,serif;font-size:clamp(8px,.68vw,10px);line-height:1.65;color:var(--ink2);display:block;font-style:italic;}
@@ -2946,21 +2943,18 @@ window.addEventListener('DOMContentLoaded',()=>{
     const overlay=labelLine?`<div class="galerie-page-overlay"><span>${labelLine}</span>${subLine?`<span class="galerie-page-overlay-sub">${subLine}</span>`:''}</div>`:'';
     if(position==='left'||position==='right'){
       const imgSrc=position==='left'?(p.srcLeft||p.src):(p.srcRight||p.src);
-      const hasPageText=(position==='left'&&p.textLeft)||(position==='right'&&(p.textRightTop||p.textRightBottom));
-      if(hasPageText){
-        const imgHtml=imgSrc?`<img src="${imgSrc}" alt="" loading="lazy">`:`<div style="width:100%;height:100%;background:var(--paper);"></div>`;
-        if(position==='left'){
-          const tl=p.textLeft||{};
-          pg.innerHTML=`<div class="page-layout"><div class="page-text-tl"><span class="page-text-title">${tl.title||''}</span>${tl.sub?`<span class="page-text-label">${tl.sub}</span>`:''}</div><div class="page-img-wrap">${imgHtml}</div></div>`;
-        } else {
-          pg.innerHTML=`<div class="page-layout">${p.textRightTop?`<div class="page-text-tr"><span class="page-text-label">${p.textRightTop}</span></div>`:''}<div class="page-img-wrap">${imgHtml}</div>${p.textRightBottom?`<div class="page-text-br"><span class="page-text-desc">${p.textRightBottom}</span></div>`:''}</div>`;
-        }
-      } else {
-        pg.innerHTML=`${imgSrc
-          ?`<img class="galerie-page-img" src="${imgSrc}" style="width:100%;height:${pageH}px;object-fit:contain;background:#fff;" alt="" loading="lazy">`
-          :`<div style="width:100%;height:${pageH}px;background:var(--paper);"></div>`
-        }${overlay}`;
+      const imgHtml=imgSrc
+        ?`<img class="galerie-page-img" src="${imgSrc}" style="width:100%;height:${pageH}px;object-fit:contain;background:#fff;" alt="" loading="lazy">`
+        :`<div style="width:100%;height:${pageH}px;background:var(--paper);"></div>`;
+      let cornerHtml='';
+      if(position==='left'&&p.textLeft){
+        const tl=p.textLeft;
+        cornerHtml=`<div class="page-corner-tl"><span class="page-text-title">${tl.title}</span>${tl.sub?`<span class="page-text-label">${tl.sub}</span>`:''}</div>`;
+      } else if(position==='right'){
+        if(p.textRightTop)  cornerHtml+=`<div class="page-corner-tr"><span class="page-text-label">${p.textRightTop}</span></div>`;
+        if(p.textRightBottom) cornerHtml+=`<div class="page-corner-br"><span class="page-text-desc">${p.textRightBottom}</span></div>`;
       }
+      pg.innerHTML=imgHtml+cornerHtml;
     } else {
       const fit=p.contain?'contain':'cover';
       const bg=p.contain?'background:#fff;':'';
